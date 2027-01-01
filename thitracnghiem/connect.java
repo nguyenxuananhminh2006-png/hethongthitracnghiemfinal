@@ -17,7 +17,7 @@ public class connect {
 
         try {
 
-            String url = "jdbc:mysql://localhost:3306/Hethongthitracnghiem";
+            String url = "jdbc:mysql://localhost:3306/hethongthitracnghiem";
 
             String user = "root";
             String password = "";

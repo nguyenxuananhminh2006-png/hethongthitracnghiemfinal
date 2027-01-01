@@ -11,7 +11,7 @@ import java.sql.SQLException;
  * @author nguyenminhquan
  */
 public class KetNoiDB {
-    private static final String _maKetNoi = "jdbc:mysql://localhost:3306/Hethongthitracnghiem?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=UTF-8";
+    private static final String _maKetNoi = "jdbc:mysql://localhost:3306/hethongthitracnghiem?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=UTF-8";
     private static final String _tenNguoiDung="root";
     private static final String _matKhau ="";
     static{

@@ -20,7 +20,7 @@ public class FrmQuanlydethi extends javax.swing.JFrame {
     ArrayList<String> dsMaMon = new ArrayList<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmQuanlydethi.class.getName());
     private Connection getConnection() {
-        String url = "jdbc:mysql://localhost:3306/Hethongthitracnghiem";
+        String url = "jdbc:mysql://localhost:3306/hethongthitracnghiem";
         String user = "root";
         String password = "";
         try {
@@ -31,19 +31,6 @@ public class FrmQuanlydethi extends javax.swing.JFrame {
             return null;
         }
     }
-    private void taobang() {
-    String[] cot = {
-        "Mã đề thi",
-        "Tên môn",
-        "Tên đề thi",
-        "Số câu",
-        "Thời gian thi",
-        "Số lần thi",
-        "Ngày tạo"
-    };
-    model = new DefaultTableModel(cot, 0);
-    tbldethi.setModel(model);
-}
   private void loadmonhoc() {
     String sql = "SELECT maMon, tenMon FROM MonHoc";
     try (Connection con = getConnection()) {
@@ -98,7 +85,7 @@ public class FrmQuanlydethi extends javax.swing.JFrame {
      */
     public FrmQuanlydethi() {
         initComponents();
-        taobang();
+        model = (DefaultTableModel) tbldethi.getModel();
         try (Connection con = getConnection()) {
             if (con == null) {
                 return;

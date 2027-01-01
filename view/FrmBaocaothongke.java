@@ -21,7 +21,7 @@ public class FrmBaocaothongke extends javax.swing.JFrame {
 }
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmBaocaothongke.class.getName());
     private Connection getConnection() {
-        String url = "jdbc:mysql://localhost:3306/Hethongthitracnghiem";
+        String url = "jdbc:mysql://localhost:3306/hethongthitracnghiem";
         String user = "root";
         String password = "";
         try {

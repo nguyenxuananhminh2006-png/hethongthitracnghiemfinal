@@ -11,7 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-
 /**
  *
  * @author THANH CONG
@@ -21,12 +20,11 @@ DefaultTableModel modelDeThi;
 DefaultTableModel modelCauHoi;
 ArrayList<String> dsMaMon = new ArrayList<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Frmnganhangcauhoi.class.getName());
-
     /**
      * Creates new form Frmnganhangcauhoi
      */
     private Connection getConnection() {
-        String url = "jdbc:mysql://localhost:3306/Hethongthitracnghiem";
+        String url = "jdbc:mysql://localhost:3306/hethongthitracnghiem";
         String user = "root";
         String password = "";
         try {
@@ -38,37 +36,6 @@ ArrayList<String> dsMaMon = new ArrayList<>();
             return null;
         }
     }
-    private void taobang() {
-    modelDeThi = new DefaultTableModel() {
-    @Override
-    public boolean isCellEditable(int row, int column) {
-        return false;
-    }
-};
-    modelDeThi.addColumn("Mã đề thi");
-    modelDeThi.addColumn("Tên đề thi");
-    modelDeThi.addColumn("Mã môn");
-    modelDeThi.addColumn("Tên môn");
-    tbldethi.setModel(modelDeThi);
-    modelCauHoi = new DefaultTableModel() {
-        @Override
-        public Class getColumnClass(int columnIndex) {
-            if (columnIndex == 0) {
-                return Boolean.class;
-            }
-            return String.class;
-        }
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return column == 0;
-        }
-    };
-    modelCauHoi.addColumn("Chọn");
-    modelCauHoi.addColumn("Mã câu hỏi");
-    modelCauHoi.addColumn("Mã môn");
-    modelCauHoi.addColumn("Nội dung câu hỏi");
-    tblcauhoi.setModel(modelCauHoi);
-}
     private void loadmonhoc() {
         String sql = "SELECT maMon, tenMon FROM MonHoc";
         try (Connection con = getConnection()) {
@@ -200,7 +167,8 @@ ArrayList<String> dsMaMon = new ArrayList<>();
 
     public Frmnganhangcauhoi() {
         initComponents();
-        taobang();
+        modelDeThi = (DefaultTableModel) tbldethi.getModel();
+        modelCauHoi = (DefaultTableModel) tblcauhoi.getModel();
         try (Connection con = getConnection()) {
             if (con == null) {
                 return;
